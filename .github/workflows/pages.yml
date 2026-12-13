@@ -22,6 +22,8 @@ jobs:
         run: |
           mkdir -p _site
           unzip -q Seven_Monkeys_GitHub_Pages.zip -d _site
+          cp -a _site/seven-monkeys-github/. _site/
+          rm -rf _site/seven-monkeys-github
           find _site -maxdepth 2 -type f | head -30
           test -f _site/index.html
       - uses: actions/configure-pages@v5
